@@ -1,0 +1,305 @@
+{
+  "version": "2026-07-03.1",
+  "note_fr": "Corpus de règles d'urbanisme — construit à la main, versionné. Le LLM ne récite jamais la loi : il reçoit ces extraits et cite les ids. Les seuils sont ceux du Code de l'urbanisme (articles R*421-1 à R*421-17) tels que présentés par service-public.fr. confidence='verified' = seuil statutaire stable vérifié par le mainteneur ; 'unverified' = règle dépendant d'une délibération ou d'un document local, à confirmer en mairie. La vivacité des URLs sources se contrôle avec `make verify-sources` (l'environnement de build n'avait pas d'accès réseau vers ces domaines — voir DECISIONS.md).",
+  "entries": [
+    {
+      "id": "override_protected",
+      "kind": "override",
+      "priority": 10,
+      "article": "R*421-11",
+      "summary_fr": "Aux abords d'un monument historique (périmètre de 500 m) ou dans un site patrimonial remarquable, les régimes de dispense ne s'appliquent pas : une autorisation avec avis de l'Architecte des Bâtiments de France est requise, même pour de petits travaux.",
+      "conditions": [
+        { "any_flag": ["near_monument_500m", "protected_zone"] }
+      ],
+      "verdict": "DECLINE",
+      "verdict_template_fr": "Votre parcelle se situe dans un secteur protégé (abords de monument historique ou site patrimonial). Grue ne peut pas instruire ce cas en autonomie : rapprochez-vous du service urbanisme de votre mairie et de l'Architecte des Bâtiments de France avant tout dépôt.",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F17578",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "override_architecte_150",
+      "kind": "override",
+      "priority": 20,
+      "article": "L*431-3 / R*431-2",
+      "summary_fr": "Lorsque la surface de plancher totale après travaux dépasse 150 m² pour une construction à usage d'habitation, le recours à un architecte est obligatoire et le projet relève du permis de construire.",
+      "conditions": [
+        { "metric": "surface_totale_apres_m2", "op": "gt", "value": 150 }
+      ],
+      "verdict": "DECLINE",
+      "verdict_template_fr": "La surface totale après travaux dépasserait 150 m² : le recours à un architecte est obligatoire et le projet relève du permis de construire. Grue (démo) ne couvre pas ce cas : consultez un architecte ou le service urbanisme.",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F1986",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+
+    {
+      "id": "abri_none_5",
+      "kind": "rule",
+      "article": "R*421-2 a",
+      "archetype": "abri",
+      "summary_fr": "Une construction nouvelle (abri, annexe) dont l'emprise au sol et la surface de plancher sont inférieures ou égales à 5 m² est dispensée de toute formalité, hors secteurs protégés.",
+      "conditions": [
+        { "metric": "emprise_m2", "op": "lte", "value": 5 }
+      ],
+      "verdict": "NONE",
+      "verdict_template_fr": "Aucune formalité : votre abri de {emprise_m2} m² ne dépasse pas 5 m² d'emprise au sol (article R*421-2 du Code de l'urbanisme), hors secteur protégé.",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F17578",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "abri_dp_5_20",
+      "kind": "rule",
+      "article": "R*421-9 a",
+      "archetype": "abri",
+      "summary_fr": "Une construction nouvelle dont l'emprise au sol ou la surface de plancher est supérieure à 5 m² et inférieure ou égale à 20 m² est soumise à déclaration préalable.",
+      "conditions": [
+        { "metric": "emprise_m2", "op": "gt", "value": 5 },
+        { "metric": "emprise_m2", "op": "lte", "value": 20 }
+      ],
+      "verdict": "DP",
+      "verdict_template_fr": "Déclaration préalable requise : votre abri de {emprise_m2} m² est dans la tranche « plus de 5 m² et jusqu'à 20 m² » (article R*421-9 du Code de l'urbanisme).",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F17578",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "abri_pc_20",
+      "kind": "rule",
+      "article": "R*421-1",
+      "archetype": "abri",
+      "summary_fr": "Une construction nouvelle de plus de 20 m² d'emprise au sol ou de surface de plancher est soumise à permis de construire.",
+      "conditions": [
+        { "metric": "emprise_m2", "op": "gt", "value": 20 }
+      ],
+      "verdict": "PC",
+      "verdict_template_fr": "Permis de construire requis : votre abri de {emprise_m2} m² dépasse 20 m² d'emprise au sol (article R*421-1 du Code de l'urbanisme). Grue (démo) ne prépare que les déclarations préalables.",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F1986",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+
+    {
+      "id": "piscine_none_10",
+      "kind": "rule",
+      "article": "R*421-2 f",
+      "archetype": "piscine",
+      "summary_fr": "Une piscine dont le bassin a une superficie inférieure ou égale à 10 m² est dispensée de formalité, hors secteurs protégés.",
+      "conditions": [
+        { "metric": "bassin_m2", "op": "lte", "value": 10 }
+      ],
+      "verdict": "NONE",
+      "verdict_template_fr": "Aucune formalité : le bassin de {bassin_m2} m² ne dépasse pas 10 m² (article R*421-2 du Code de l'urbanisme), hors secteur protégé.",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F31284",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "piscine_dp_10_100",
+      "kind": "rule",
+      "article": "R*421-9 f",
+      "archetype": "piscine",
+      "summary_fr": "Une piscine dont le bassin est supérieur à 10 m² et inférieur ou égal à 100 m², non couverte ou dont la couverture fait moins de 1,80 m de hauteur, est soumise à déclaration préalable.",
+      "conditions": [
+        { "metric": "bassin_m2", "op": "gt", "value": 10 },
+        { "metric": "bassin_m2", "op": "lte", "value": 100 },
+        { "flag": "couverture_haute", "equals": false }
+      ],
+      "verdict": "DP",
+      "verdict_template_fr": "Déclaration préalable requise : bassin de {bassin_m2} m², dans la tranche « plus de 10 m² et jusqu'à 100 m² », non couvert ou avec couverture de moins de 1,80 m (article R*421-9 du Code de l'urbanisme).",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F31284",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "piscine_pc_couverture",
+      "kind": "rule",
+      "article": "R*421-1 / R*421-9 f",
+      "archetype": "piscine",
+      "summary_fr": "Une piscine dont la couverture, fixe ou mobile, dépasse 1,80 m de hauteur est soumise à permis de construire, quelle que soit la taille du bassin.",
+      "conditions": [
+        { "metric": "bassin_m2", "op": "gt", "value": 10 },
+        { "flag": "couverture_haute", "equals": true }
+      ],
+      "verdict": "PC",
+      "verdict_template_fr": "Permis de construire requis : la couverture de la piscine dépasse 1,80 m de hauteur (article R*421-9 du Code de l'urbanisme). Grue (démo) ne prépare que les déclarations préalables.",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F31284",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "piscine_pc_100",
+      "kind": "rule",
+      "article": "R*421-1",
+      "archetype": "piscine",
+      "summary_fr": "Une piscine dont le bassin dépasse 100 m² est soumise à permis de construire.",
+      "conditions": [
+        { "metric": "bassin_m2", "op": "gt", "value": 100 }
+      ],
+      "verdict": "PC",
+      "verdict_template_fr": "Permis de construire requis : le bassin de {bassin_m2} m² dépasse 100 m² (article R*421-1 du Code de l'urbanisme). Grue (démo) ne prépare que les déclarations préalables.",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F31284",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+
+    {
+      "id": "extension_none_5",
+      "kind": "rule",
+      "article": "R*421-17 f",
+      "archetype": "extension",
+      "summary_fr": "Une extension créant au plus 5 m² de surface de plancher et d'emprise au sol est dispensée de formalité.",
+      "conditions": [
+        { "metric": "surface_creee_m2", "op": "lte", "value": 5 }
+      ],
+      "verdict": "NONE",
+      "verdict_template_fr": "Aucune formalité : l'extension de {surface_creee_m2} m² ne dépasse pas 5 m² de surface créée (article R*421-17 du Code de l'urbanisme), hors secteur protégé.",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F17578",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "extension_dp_5_20",
+      "kind": "rule",
+      "article": "R*421-17 f",
+      "archetype": "extension",
+      "summary_fr": "Une extension créant plus de 5 m² et jusqu'à 20 m² de surface de plancher ou d'emprise au sol est soumise à déclaration préalable.",
+      "conditions": [
+        { "metric": "surface_creee_m2", "op": "gt", "value": 5 },
+        { "metric": "surface_creee_m2", "op": "lte", "value": 20 }
+      ],
+      "verdict": "DP",
+      "verdict_template_fr": "Déclaration préalable requise : extension de {surface_creee_m2} m², dans la tranche « plus de 5 m² et jusqu'à 20 m² » (article R*421-17 du Code de l'urbanisme).",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F17578",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "extension_dp_20_40_zone_u",
+      "kind": "rule",
+      "article": "R*421-17 f",
+      "archetype": "extension",
+      "summary_fr": "En zone urbaine (U) d'un PLU ou document assimilé, une extension créant plus de 20 m² et jusqu'à 40 m² reste soumise à déclaration préalable, à condition que la surface totale après travaux n'excède pas 150 m² (sinon permis de construire et architecte obligatoire).",
+      "conditions": [
+        { "metric": "surface_creee_m2", "op": "gt", "value": 20 },
+        { "metric": "surface_creee_m2", "op": "lte", "value": 40 },
+        { "zone_type": "U" },
+        { "flag": "is_plu", "equals": true },
+        { "metric": "surface_totale_apres_m2", "op": "lte", "value": 150 }
+      ],
+      "verdict": "DP",
+      "verdict_template_fr": "Déclaration préalable requise : extension de {surface_creee_m2} m² en zone urbaine ({zone_code}) d'un PLU, et surface totale après travaux de {surface_totale_apres_m2} m² (≤ 150 m²) — article R*421-17 du Code de l'urbanisme.",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F17578",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "extension_pc_20_40_hors_zone_u",
+      "kind": "rule",
+      "article": "R*421-1 / R*421-17 f",
+      "archetype": "extension",
+      "summary_fr": "Hors zone urbaine d'un PLU (zones AU, A, N, communes au RNU), une extension créant plus de 20 m² est soumise à permis de construire.",
+      "conditions": [
+        { "metric": "surface_creee_m2", "op": "gt", "value": 20 },
+        { "metric": "surface_creee_m2", "op": "lte", "value": 40 },
+        { "not_zone_u_plu": true }
+      ],
+      "verdict": "PC",
+      "verdict_template_fr": "Permis de construire requis : extension de {surface_creee_m2} m² hors zone urbaine d'un PLU (le seuil dérogatoire de 40 m² ne s'applique qu'en zone U). Grue (démo) ne prépare que les déclarations préalables.",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F1986",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+    {
+      "id": "extension_pc_40",
+      "kind": "rule",
+      "article": "R*421-1",
+      "archetype": "extension",
+      "summary_fr": "Une extension créant plus de 40 m² de surface de plancher ou d'emprise au sol est soumise à permis de construire dans tous les cas.",
+      "conditions": [
+        { "metric": "surface_creee_m2", "op": "gt", "value": 40 }
+      ],
+      "verdict": "PC",
+      "verdict_template_fr": "Permis de construire requis : l'extension de {surface_creee_m2} m² dépasse 40 m² de surface créée (article R*421-1 du Code de l'urbanisme). Grue (démo) ne prépare que les déclarations préalables.",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F1986",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+
+    {
+      "id": "cloture_dp_recommandee",
+      "kind": "rule",
+      "article": "R*421-12 d",
+      "archetype": "cloture",
+      "summary_fr": "L'édification d'une clôture n'est soumise à déclaration préalable que si la commune l'a décidé par délibération, ou dans certains secteurs protégés. Sans consultation de la délibération communale, l'obligation ne peut pas être déterminée à distance : la déclaration préalable est recommandée par prudence.",
+      "conditions": [],
+      "verdict": "DP_RECOMMANDEE",
+      "verdict_template_fr": "DP recommandée — l'obligation dépend d'une délibération de votre commune (article R*421-12 du Code de l'urbanisme). Grue ne peut pas la vérifier à distance : confirmez auprès du service urbanisme ; déposer une déclaration préalable reste l'option prudente.",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F17578",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "unverified"
+    },
+
+    {
+      "id": "facade_dp",
+      "kind": "rule",
+      "article": "R*421-17 a",
+      "archetype": "facade",
+      "summary_fr": "Les travaux modifiant l'aspect extérieur d'un bâtiment existant (ravalement modifiant l'aspect, changement de menuiseries, percement ou modification d'ouvertures) sont soumis à déclaration préalable.",
+      "conditions": [],
+      "verdict": "DP",
+      "verdict_template_fr": "Déclaration préalable requise : la modification de façade ou de menuiseries change l'aspect extérieur du bâtiment (article R*421-17 du Code de l'urbanisme).",
+      "sources": [
+        "https://www.service-public.fr/particuliers/vosdroits/F17578",
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "verified"
+    },
+
+    {
+      "id": "prospect_limites_separatives",
+      "kind": "note",
+      "article": "R*111-19 (règle nationale par défaut)",
+      "archetype": null,
+      "summary_fr": "En l'absence de règle locale plus précise, une construction doit être implantée soit en limite séparative, soit à une distance au moins égale à la moitié de sa hauteur, sans être inférieure à 3 mètres. Le PLU local peut prévoir d'autres règles : à vérifier dans le règlement de zone.",
+      "conditions": [],
+      "verdict": null,
+      "verdict_template_fr": null,
+      "sources": [
+        "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074075"
+      ],
+      "confidence": "unverified"
+    }
+  ]
+}

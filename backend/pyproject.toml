@@ -1,0 +1,38 @@
+[project]
+name = "grue-backend"
+version = "0.1.0"
+description = "Grue — copilote de déclaration préalable (DP). Backend FastAPI : géodonnées, moteur de règles, agents, plans SVG, PDF."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "shapely>=2.0",
+    "pyproj>=3.6",
+    "anthropic>=0.40",
+    "weasyprint>=61",
+    "pillow>=10.0",
+    "python-multipart>=0.0.9",
+    "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[tool.setuptools.packages.find]
+include = ["grue*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "live: tests that call the real Anthropic API (skipped without ANTHROPIC_API_KEY)",
+    "network: tests that call real external geo APIs (skipped without network)",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
