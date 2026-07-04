@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 165">
+<rect width="220" height="165" fill="#ECEEEA"/>
+<path d="M60 95 L110 60 L160 95 V150 H60 Z" fill="none" stroke="#6B7684" stroke-width="3" stroke-linejoin="round"/>
+<path d="M100 118 h20 v32 h-20 Z" fill="none" stroke="#6B7684" stroke-width="3" stroke-linejoin="round"/>
+<path d="M72 108 h16 v16 h-16 Z" fill="none" stroke="#6B7684" stroke-width="3" stroke-linejoin="round"/>
+<text x="110" y="28" text-anchor="middle" font-family="monospace" font-size="11" fill="#6B7684">photo de démonstration — Façade frontale</text>
+</svg>

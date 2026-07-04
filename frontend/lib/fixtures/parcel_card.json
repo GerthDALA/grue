@@ -1,0 +1,63 @@
+{
+  "session_id": "56d09179b405",
+  "address_label": "10 Rue de Kérampont 22300 Lannion",
+  "citycode": "22113",
+  "commune": "Lannion",
+  "postcode": "22300",
+  "lat": 48.73262,
+  "lon": -3.45846,
+  "parcel_id": "22113000AB0123",
+  "section": "AB",
+  "numero": "0123",
+  "contenance_m2": 645,
+  "parcel_geojson": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -3.4585414,
+          48.732463
+        ],
+        [
+          -3.4582614,
+          48.7325185
+        ],
+        [
+          -3.4583786,
+          48.732777
+        ],
+        [
+          -3.4586586,
+          48.7327215
+        ],
+        [
+          -3.4585414,
+          48.732463
+        ]
+      ]
+    ]
+  },
+  "zone_code": "UC",
+  "zone_type": "U",
+  "zone_libelle": "Zone urbaine dense de centre-ville",
+  "partition": "DU_22113",
+  "is_plu": true,
+  "protected_area": false,
+  "determination": null,
+  "synthetic": true,
+  "field_sources": {
+    "address_label": "ban",
+    "citycode": "ban",
+    "lat": "ban",
+    "lon": "ban",
+    "parcel_id": "apicarto",
+    "section": "apicarto",
+    "numero": "apicarto",
+    "contenance_m2": "apicarto",
+    "parcel_geojson": "apicarto",
+    "zone_code": "gpu",
+    "zone_type": "gpu",
+    "zone_libelle": "gpu",
+    "partition": "gpu"
+  }
+}
