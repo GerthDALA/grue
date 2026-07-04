@@ -1,0 +1,975 @@
+{
+  "$defs": {
+    "CerfaField": {
+      "properties": {
+        "cerfa_ref": {
+          "title": "Cerfa Ref",
+          "type": "string"
+        },
+        "computed": {
+          "default": false,
+          "title": "Computed",
+          "type": "boolean"
+        },
+        "label_fr": {
+          "title": "Label Fr",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "cerfa_ref",
+        "label_fr",
+        "value"
+      ],
+      "title": "CerfaField",
+      "type": "object"
+    },
+    "ChatTurn": {
+      "properties": {
+        "brief_complete": {
+          "default": false,
+          "title": "Brief Complete",
+          "type": "boolean"
+        },
+        "chip_updates": {
+          "items": {
+            "$ref": "#/$defs/Chip"
+          },
+          "title": "Chip Updates",
+          "type": "array"
+        },
+        "reply_fr": {
+          "title": "Reply Fr",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/$defs/Chip"
+          },
+          "title": "Suggestions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "session_id",
+        "reply_fr"
+      ],
+      "title": "ChatTurn",
+      "type": "object"
+    },
+    "Chip": {
+      "properties": {
+        "editable": {
+          "default": true,
+          "title": "Editable",
+          "type": "boolean"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "label_fr": {
+          "title": "Label Fr",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "user",
+            "agent",
+            "vision",
+            "ban",
+            "apicarto",
+            "gpu"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "label_fr",
+        "value",
+        "source"
+      ],
+      "title": "Chip",
+      "type": "object"
+    },
+    "CoherenceDiff": {
+      "properties": {
+        "cerfa_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cerfa Value"
+        },
+        "delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delta"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "message_fr": {
+          "title": "Message Fr",
+          "type": "string"
+        },
+        "plan_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Plan Value"
+        }
+      },
+      "required": [
+        "field",
+        "cerfa_value",
+        "plan_value",
+        "message_fr"
+      ],
+      "title": "CoherenceDiff",
+      "type": "object"
+    },
+    "ComputedValues": {
+      "description": "Toutes les valeurs numériques du dossier — calculées en Python (règle 3).",
+      "properties": {
+        "boundary_distances_m": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Boundary Distances M",
+          "type": "array"
+        },
+        "emprise_projet_m2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Emprise Projet M2"
+        },
+        "min_boundary_distance_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Boundary Distance M"
+        },
+        "surface_existante_m2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Surface Existante M2"
+        },
+        "surface_plancher_creee_m2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Surface Plancher Creee M2"
+        },
+        "surface_totale_apres_m2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Surface Totale Apres M2"
+        }
+      },
+      "title": "ComputedValues",
+      "type": "object"
+    },
+    "Determination": {
+      "properties": {
+        "confidence": {
+          "enum": [
+            "verified",
+            "unverified"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "matched_rule_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Matched Rule Ids",
+          "type": "array"
+        },
+        "notes_fr": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes Fr",
+          "type": "array"
+        },
+        "verdict": {
+          "enum": [
+            "NONE",
+            "DP",
+            "DP_RECOMMANDEE",
+            "PC",
+            "DECLINE"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "verdict_fr": {
+          "title": "Verdict Fr",
+          "type": "string"
+        }
+      },
+      "required": [
+        "verdict",
+        "verdict_fr",
+        "matched_rule_ids",
+        "confidence"
+      ],
+      "title": "Determination",
+      "type": "object"
+    },
+    "DossierPayload": {
+      "properties": {
+        "archetype": {
+          "anyOf": [
+            {
+              "enum": [
+                "abri",
+                "piscine",
+                "extension",
+                "cloture",
+                "facade"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Archetype"
+        },
+        "brief": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Brief",
+          "type": "object"
+        },
+        "cerfa": {
+          "items": {
+            "$ref": "#/$defs/CerfaField"
+          },
+          "title": "Cerfa",
+          "type": "array"
+        },
+        "coherence": {
+          "items": {
+            "$ref": "#/$defs/CoherenceDiff"
+          },
+          "title": "Coherence",
+          "type": "array"
+        },
+        "computed": {
+          "$ref": "#/$defs/ComputedValues"
+        },
+        "determination": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Determination"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "field_sources": {
+          "additionalProperties": {
+            "enum": [
+              "user",
+              "agent",
+              "vision",
+              "ban",
+              "apicarto",
+              "gpu"
+            ],
+            "type": "string"
+          },
+          "title": "Field Sources",
+          "type": "object"
+        },
+        "generated_at": {
+          "title": "Generated At",
+          "type": "string"
+        },
+        "notice_fr": {
+          "title": "Notice Fr",
+          "type": "string"
+        },
+        "notice_source": {
+          "enum": [
+            "agent",
+            "template"
+          ],
+          "title": "Notice Source",
+          "type": "string"
+        },
+        "parcel": {
+          "$ref": "#/$defs/ParcelCard"
+        },
+        "photos": {
+          "items": {
+            "$ref": "#/$defs/PhotoMeta"
+          },
+          "title": "Photos",
+          "type": "array"
+        },
+        "pieces": {
+          "items": {
+            "$ref": "#/$defs/PlanPiece"
+          },
+          "title": "Pieces",
+          "type": "array"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "generated_at",
+        "parcel",
+        "brief",
+        "field_sources",
+        "archetype",
+        "determination",
+        "cerfa",
+        "notice_fr",
+        "notice_source",
+        "pieces",
+        "photos",
+        "computed"
+      ],
+      "title": "DossierPayload",
+      "type": "object"
+    },
+    "InstructeurIssue": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "message_fr": {
+          "title": "Message Fr",
+          "type": "string"
+        },
+        "piece": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Piece"
+        },
+        "severity": {
+          "enum": [
+            "bloquant",
+            "majeur",
+            "mineur"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "suggestion_fr": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suggestion Fr"
+        }
+      },
+      "required": [
+        "id",
+        "severity",
+        "message_fr"
+      ],
+      "title": "InstructeurIssue",
+      "type": "object"
+    },
+    "InstructeurVerdict": {
+      "properties": {
+        "checked_at": {
+          "title": "Checked At",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "favorable",
+            "favorable_avec_reserves",
+            "incomplet"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "generated_by": {
+          "enum": [
+            "agent",
+            "precheck"
+          ],
+          "title": "Generated By",
+          "type": "string"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/InstructeurIssue"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "letter_fr": {
+          "title": "Letter Fr",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Score",
+          "type": "integer"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "score",
+        "decision",
+        "letter_fr",
+        "checked_at",
+        "generated_by"
+      ],
+      "title": "InstructeurVerdict",
+      "type": "object"
+    },
+    "ParcelCard": {
+      "properties": {
+        "address_label": {
+          "title": "Address Label",
+          "type": "string"
+        },
+        "citycode": {
+          "title": "Citycode",
+          "type": "string"
+        },
+        "commune": {
+          "title": "Commune",
+          "type": "string"
+        },
+        "contenance_m2": {
+          "title": "Contenance M2",
+          "type": "integer"
+        },
+        "determination": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Determination"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "field_sources": {
+          "additionalProperties": {
+            "enum": [
+              "user",
+              "agent",
+              "vision",
+              "ban",
+              "apicarto",
+              "gpu"
+            ],
+            "type": "string"
+          },
+          "title": "Field Sources",
+          "type": "object"
+        },
+        "is_plu": {
+          "title": "Is Plu",
+          "type": "boolean"
+        },
+        "lat": {
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "title": "Lon",
+          "type": "number"
+        },
+        "numero": {
+          "title": "Numero",
+          "type": "string"
+        },
+        "parcel_geojson": {
+          "additionalProperties": true,
+          "title": "Parcel Geojson",
+          "type": "object"
+        },
+        "parcel_id": {
+          "title": "Parcel Id",
+          "type": "string"
+        },
+        "partition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Partition"
+        },
+        "postcode": {
+          "title": "Postcode",
+          "type": "string"
+        },
+        "protected_area": {
+          "title": "Protected Area",
+          "type": "boolean"
+        },
+        "section": {
+          "title": "Section",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "synthetic": {
+          "default": false,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "zone_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Zone Code"
+        },
+        "zone_libelle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Zone Libelle"
+        },
+        "zone_type": {
+          "enum": [
+            "U",
+            "AU",
+            "A",
+            "N",
+            "unknown"
+          ],
+          "title": "Zone Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "address_label",
+        "citycode",
+        "commune",
+        "postcode",
+        "lat",
+        "lon",
+        "parcel_id",
+        "section",
+        "numero",
+        "contenance_m2",
+        "parcel_geojson",
+        "zone_code",
+        "zone_type",
+        "zone_libelle",
+        "partition",
+        "is_plu",
+        "protected_area",
+        "determination"
+      ],
+      "title": "ParcelCard",
+      "type": "object"
+    },
+    "PhotoMeta": {
+      "properties": {
+        "annotation": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Annotation"
+        },
+        "filename": {
+          "title": "Filename",
+          "type": "string"
+        },
+        "height": {
+          "title": "Height",
+          "type": "integer"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "materials": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Materials",
+          "type": "array"
+        },
+        "quality_note_fr": {
+          "title": "Quality Note Fr",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "dp6",
+            "dp7",
+            "dp8",
+            "autre"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "session_id",
+        "filename",
+        "role",
+        "quality_note_fr",
+        "width",
+        "height",
+        "url"
+      ],
+      "title": "PhotoMeta",
+      "type": "object"
+    },
+    "PlacementResult": {
+      "properties": {
+        "boundary_distances_m": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Boundary Distances M",
+          "type": "array"
+        },
+        "conformity_notes_fr": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conformity Notes Fr",
+          "type": "array"
+        },
+        "emprise_m2": {
+          "title": "Emprise M2",
+          "type": "number"
+        },
+        "min_boundary_distance_m": {
+          "title": "Min Boundary Distance M",
+          "type": "number"
+        },
+        "polygon_geojson": {
+          "additionalProperties": true,
+          "title": "Polygon Geojson",
+          "type": "object"
+        },
+        "rule_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rule Ids",
+          "type": "array"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "polygon_geojson",
+        "emprise_m2",
+        "boundary_distances_m",
+        "min_boundary_distance_m"
+      ],
+      "title": "PlacementResult",
+      "type": "object"
+    },
+    "PlanPiece": {
+      "properties": {
+        "code": {
+          "enum": [
+            "DP1",
+            "DP2",
+            "DP3",
+            "DP4",
+            "DP5",
+            "DP6",
+            "DP7",
+            "DP8"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "generated_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Generated At"
+        },
+        "status": {
+          "enum": [
+            "pret",
+            "bientot",
+            "manquant"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "svg": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Svg"
+        },
+        "title_fr": {
+          "title": "Title Fr",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "title_fr",
+        "status"
+      ],
+      "title": "PlanPiece",
+      "type": "object"
+    }
+  },
+  "description": "Généré depuis grue/contract.py via scripts/gen_schema.py. Noms de champs et enums doivent correspondre octet pour octet côté frontend. Ne pas éditer à la main.",
+  "title": "Grue — contrat frontend/backend (§7, gelé)"
+}

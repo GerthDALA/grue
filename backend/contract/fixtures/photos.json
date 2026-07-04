@@ -1,0 +1,42 @@
+[
+  {
+    "id": "6c51dfa51f1c",
+    "session_id": "56d09179b405",
+    "filename": "dp6.jpg",
+    "role": "dp6",
+    "quality_note_fr": "Contrôle automatique (sans IA) : netteté et cadrage non vérifiés.",
+    "materials": [],
+    "width": 1024,
+    "height": 768,
+    "url": "/api/photos/6c51dfa51f1c",
+    "annotation": {
+      "x": 0.55,
+      "y": 0.6,
+      "label_fr": "Abri projeté"
+    }
+  },
+  {
+    "id": "4af6c978e854",
+    "session_id": "56d09179b405",
+    "filename": "dp7.jpg",
+    "role": "dp7",
+    "quality_note_fr": "Contrôle automatique (sans IA) : netteté et cadrage non vérifiés.",
+    "materials": [],
+    "width": 1024,
+    "height": 768,
+    "url": "/api/photos/4af6c978e854",
+    "annotation": null
+  },
+  {
+    "id": "60df5ecd4579",
+    "session_id": "56d09179b405",
+    "filename": "dp8.jpg",
+    "role": "dp8",
+    "quality_note_fr": "Contrôle automatique (sans IA) : netteté et cadrage non vérifiés.",
+    "materials": [],
+    "width": 1024,
+    "height": 768,
+    "url": "/api/photos/60df5ecd4579",
+    "annotation": null
+  }
+]

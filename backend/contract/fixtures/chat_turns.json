@@ -1,0 +1,70 @@
+{
+  "note_fr": "Conversation générée par code via le pipeline Greffier réel ; réponses LLM scriptées (générateur : scripts/gen_fixtures.py).",
+  "turns": [
+    {
+      "user_message": "Bonjour, je veux construire un abri de jardin derrière la maison.",
+      "turn": {
+        "session_id": "8d43363105a9",
+        "reply_fr": "Bonjour ! Vous envisagez donc un abri de jardin. Quelle sera son emprise au sol en m², car elle détermine le seuil applicable (abri_dp_5_20) ?",
+        "chip_updates": [
+          {
+            "field": "archetype",
+            "label_fr": "Type de projet",
+            "value": "abri",
+            "unit": null,
+            "source": "agent",
+            "editable": false
+          }
+        ],
+        "suggestions": [],
+        "brief_complete": false
+      }
+    },
+    {
+      "user_message": "Il fera 12 m² au sol.",
+      "turn": {
+        "session_id": "8d43363105a9",
+        "reply_fr": "Merci : 12 m² placent votre abri dans la tranche « plus de 5 m² et jusqu'à 20 m² » (abri_dp_5_20) — une déclaration préalable suffit. Quels matériaux prévoyez-vous, pour la notice descriptive ?",
+        "chip_updates": [
+          {
+            "field": "emprise_m2",
+            "label_fr": "Emprise au sol",
+            "value": 12.0,
+            "unit": "m²",
+            "source": "agent",
+            "editable": true
+          }
+        ],
+        "suggestions": [],
+        "brief_complete": true
+      }
+    },
+    {
+      "user_message": "Bardage bois et toiture en bac acier gris anthracite.",
+      "turn": {
+        "session_id": "8d43363105a9",
+        "reply_fr": "Parfait, un bardage bois avec toiture en acier anthracite : je le note pour la notice. Votre brief est complet.",
+        "chip_updates": [
+          {
+            "field": "materiaux_projet",
+            "label_fr": "Matériaux du projet",
+            "value": "bardage bois, toiture bac acier",
+            "unit": null,
+            "source": "agent",
+            "editable": true
+          },
+          {
+            "field": "couleur_projet",
+            "label_fr": "Couleur du projet",
+            "value": "gris anthracite",
+            "unit": null,
+            "source": "agent",
+            "editable": true
+          }
+        ],
+        "suggestions": [],
+        "brief_complete": true
+      }
+    }
+  ]
+}
