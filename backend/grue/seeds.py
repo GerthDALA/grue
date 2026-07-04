@@ -187,7 +187,8 @@ def seed_all(with_tiles: bool = True, tile_radius: int = 2) -> int:
         )
         count += 3
         if with_tiles:
-            for layer, zooms in (("plan", (16, 18)), ("ortho", (16, 18))):
+            # Zooms alignés sur les cadres DP1 (plans/dp1.py) + un zoom de carte interactive.
+            for layer, zooms in (("plan", (15, 16)), ("ortho", (16, 18))):
                 for z in zooms:
                     cx, cy = lonlat_to_tile(entry["lon"], entry["lat"], z)
                     for x in range(cx - tile_radius, cx + tile_radius + 1):
