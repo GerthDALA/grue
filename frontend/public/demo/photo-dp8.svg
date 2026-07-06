@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 165">
+<rect width="220" height="165" fill="#ECEEEA"/>
+<path d="M20 132 H200" fill="none" stroke="#6B7684" stroke-width="3" stroke-linejoin="round"/>
+<path d="M84 132 V112 L100 99 L116 112 V132" fill="none" stroke="#6B7684" stroke-width="3" stroke-linejoin="round"/>
+<path d="M140 132 V118 M148 132 V118" fill="none" stroke="#6B7684" stroke-width="3" stroke-linejoin="round"/>
+<text x="110" y="28" text-anchor="middle" font-family="monospace" font-size="11" fill="#6B7684">photo de démonstration — Vue lointaine</text>
+</svg>

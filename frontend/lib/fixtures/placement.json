@@ -1,0 +1,45 @@
+{
+  "session_id": "56d09179b405",
+  "polygon_geojson": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -3.458480191953681,
+          48.732601911780385
+        ],
+        [
+          -3.458428096085493,
+          48.732612241845224
+        ],
+        [
+          -3.4584398080323346,
+          48.73263808821593
+        ],
+        [
+          -3.458491903923983,
+          48.73262775814619
+        ],
+        [
+          -3.458480191953681,
+          48.732601911780385
+        ]
+      ]
+    ]
+  },
+  "emprise_m2": 12.0,
+  "boundary_distances_m": [
+    8.75,
+    8.75,
+    13.5,
+    13.5
+  ],
+  "min_boundary_distance_m": 8.75,
+  "conformity_notes_fr": [
+    "Retrait de 8.75 m par rapport à la limite séparative la plus proche : conforme au minimum de 3 m de la règle nationale par défaut (prospect_limites_separatives).",
+    "Le PLU local peut prévoir d'autres règles de prospect : à confirmer dans le règlement de zone (règle marquée « unverified » au corpus)."
+  ],
+  "rule_ids": [
+    "prospect_limites_separatives"
+  ]
+}

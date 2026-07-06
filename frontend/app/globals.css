@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+/* ---------------------------------------------------------------------------
+   Grue token system — the crane (grue cendrée).
+   encre: the near-black neck. plume: slate blue-grey plumage. brume: marsh
+   mist off-white. aile: the white cheek stripe. couronne: the crown red —
+   at most TWO occurrences per viewport. roseau: reed green, sparing.
+--------------------------------------------------------------------------- */
+
+:root {
+  --encre: #16181d;
+  --plume: #6b7684;
+  --brume: #f5f6f4;
+  --aile: #ffffff;
+  --couronne: #be2d2a;
+  --roseau: #77876d;
+
+  /* Derived tints — no new hues. */
+  --encre-55: rgb(22 24 29 / 55%);
+  --plume-08: rgb(107 118 132 / 8%);
+  --plume-18: rgb(107 118 132 / 18%);
+  --plume-40: rgb(107 118 132 / 40%);
+  --couronne-08: rgb(190 45 42 / 8%);
+  --roseau-12: rgb(119 135 109 / 12%);
+
+  --shadow-card: 0 1px 2px rgb(22 24 29 / 4%), 0 8px 24px rgb(22 24 29 / 6%);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-encre: var(--encre);
+  --color-plume: var(--plume);
+  --color-brume: var(--brume);
+  --color-aile: var(--aile);
+  --color-couronne: var(--couronne);
+  --color-roseau: var(--roseau);
+  --color-encre-55: var(--encre-55);
+  --color-plume-08: var(--plume-08);
+  --color-plume-18: var(--plume-18);
+  --color-plume-40: var(--plume-40);
+  --color-couronne-08: var(--couronne-08);
+  --color-roseau-12: var(--roseau-12);
+
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-data), ui-monospace, "SFMono-Regular", monospace;
+  --font-letter: var(--font-letter), Georgia, "Times New Roman", serif;
+
+  --shadow-card: var(--shadow-card);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--brume);
+  color: var(--encre);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--encre);
+  color: var(--aile);
+}
+
+/* --- Type roles ---------------------------------------------------------- */
+
+.type-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.type-title {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.type-data {
+  font-family: var(--font-data), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.type-letter {
+  font-family: var(--font-letter), Georgia, serif;
+  font-weight: 460;
+  line-height: 1.7;
+}
+
+/* --- Focus --------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--encre);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* --- Motion: three orchestrated moments + micro-transitions --------------- */
+
+@keyframes grue-settle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-settle {
+  animation: grue-settle 250ms var(--ease-out) both;
+}
+
+@keyframes grue-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.anim-fade {
+  animation: grue-fade 200ms ease-out both;
+}
+
+/* Parcel outline draws itself on resolve (~600 ms). */
+@keyframes grue-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.anim-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: grue-draw 600ms var(--ease-out) forwards;
+}
+
+/* Chip pulse when the Greffier extracts a value. */
+@keyframes grue-chip-pulse {
+  0% {
+    background-color: var(--plume-18);
+  }
+  100% {
+    background-color: var(--aile);
+  }
+}
+
+.anim-chip-pulse {
+  animation: grue-chip-pulse 700ms ease-out both;
+}
+
+/* Instructeur letter: paragraph blocks fade up, staggered via --stagger-i. */
+.anim-letter-block {
+  animation: grue-settle 350ms var(--ease-out) both;
+  animation-delay: calc(var(--stagger-i, 0) * 120ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+  .anim-draw {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* --- Print: the dossier report prints as a document ----------------------- */
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .print-break {
+    break-before: page;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+}

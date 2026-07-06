@@ -1,12 +1,19 @@
-# Grue 🏗️
+# Grue
 
 **Copilote de déclaration préalable de travaux (DP)** — prototype de validation.
 
-Grue transforme une adresse postale et une conversation en dossier de déclaration
-préalable prêt à déposer : parcelle cadastrale résolue, régime d'autorisation
-déterminé par un moteur de règles déterministe, plans DP1/DP2 générés en SVG
-paramétrique, notice rédigée, relecture par un « instructeur simulé », et paquet
-PDF A4 final.
+Tapez votre adresse : Grue résout votre parcelle cadastrale et la règle qui
+s'applique, conduit l'entretien du Greffier, place le projet sur la carte, assemble
+le dossier (CERFA, plans DP1/DP2, notice, photos), le fait relire par un
+« instructeur simulé », et produit le paquet PDF prêt pour la mairie.
+
+Deux moitiés, un contrat gelé entre les deux :
+
+- [`backend/`](backend/) — FastAPI : géodonnées (BAN, IGN), moteur de règles
+  déterministe, agents (Greffier, Vision, Instructeur), plans SVG, PDF.
+- [`frontend/`](frontend/) — Next.js 16 : landing page (liste d'attente) + démo
+  guidée sur carte IGN ; le rapport est rendu 100 % côté client depuis
+  `DossierPayload` ([frontend/README.md](frontend/README.md)).
 
 > Démo de validation : pas d'authentification, une session par projet, SQLite,
 > localhost. Le dossier produit ne vaut pas dépôt.
@@ -46,10 +53,12 @@ placement sur carte ──► distances aux limites (shapely, Lambert-93) ┤
 
 ## Démarrage rapide
 
-Prérequis : Python 3.11+, [uv](https://docs.astral.sh/uv/), et les bibliothèques
-système de WeasyPrint (Pango/Cairo — présentes sur la plupart des distributions).
+Prérequis : Python 3.11+, [uv](https://docs.astral.sh/uv/), Node 20+, et les
+bibliothèques système de WeasyPrint (Pango/Cairo — présentes sur la plupart des
+distributions).
 
 ```bash
+# Backend
 make install          # venv + dépendances
 make test             # 83 tests (moteur de règles, géométrie, contrat, API, PDF)
 
@@ -62,7 +71,18 @@ make seed-sample
 make dev              # API sur http://localhost:8000 (docs: /docs)
 make demo             # mode démo : DEMO_OFFLINE=1, cache seul
 make offline-check    # gate M8 : parcours vitrine complet, réseau coupé
+
+# Frontend (second terminal)
+cd frontend && npm install
+npm run dev           # http://localhost:3000, proxy /api/* vers :8000
+# — ou sans backend du tout :
+NEXT_PUBLIC_USE_FIXTURES=1 npm run dev
 ```
+
+Parcours démo scénarisé : `make seed-sample && make demo` d'un côté,
+`npm run dev` de l'autre, puis <http://localhost:3000/app?demo=1> — session
+vitrine préchargée jusqu'au courrier de l'instructeur. Adresses vitrines :
+« 10 Rue de Kérampont 22300 Lannion » et « 8 Rue Aristide Briand 88000 Épinal ».
 
 Parcours minimal en `curl` :
 
@@ -142,6 +162,32 @@ réseau vers ces domaines : un jeu d'amorçage **synthétique, explicitement
 `synthetic` est propagé jusque sur les plans et le PDF. Voir
 [DECISIONS.md](DECISIONS.md).
 
+## Frontend
+
+Le frontend consomme exclusivement le contrat ci-dessus, en same-origin (proxy
+`/api/*` → backend ; les tuiles IGN passent par `/api/tiles`, jamais en direct).
+
+- **Landing** (`/`) : le hero est le produit — le champ d'adresse résout la
+  parcelle du visiteur en direct ; liste d'attente avec rang réel.
+- **Démo** (`/app` → `/app/verdict`) : carte IGN, chat du Greffier avec chips à
+  provenance (Change Contract rendu visible : une valeur posée par vous porte le
+  marqueur « vous » et n'est jamais écrasée), implantation drag & rotate avec
+  distances live, rapport complet rendu client-side depuis `DossierPayload`
+  (pattern Heron — changer l'apparence du rapport ne touche jamais le backend),
+  courrier serif de l'Instructeur, PDF.
+- **Mode fixtures** : `NEXT_PUBLIC_USE_FIXTURES=1` rejoue
+  `backend/contract/fixtures/` — chaque écran est démontrable sans backend.
+- Détails : [frontend/README.md](frontend/README.md),
+  [frontend/DESIGN.md](frontend/DESIGN.md),
+  [frontend/DECISIONS.md](frontend/DECISIONS.md).
+
+## Description GitHub (à coller dans les réglages du dépôt)
+
+> Copilote d'urbanisme pour particuliers : tapez votre adresse, voyez votre
+> parcelle et la règle qui s'applique, et repartez avec votre déclaration
+> préalable prête à déposer — relue par un instructeur simulé. FastAPI + Next.js,
+> moteur de règles déterministe, démo jouable hors ligne.
+
 ## Arborescence
 
 ```
@@ -162,6 +208,11 @@ backend/
 ├── contract/              # schema.json (arbitre) + fixtures/ (générées)
 ├── scripts/               # preload, seed, fixtures, schema, offline-check
 └── tests/                 # 83 tests, gates M0→M8
+frontend/
+├── app/                   # routes : landing, /styleguide, /app/* (démo)
+├── components/            # CraneMark, AddressField, map/, projet/, report/
+├── lib/                   # contract.ts (miroir gelé), GrueApi (http + fixtures), geo
+└── fonts/                 # woff2 auto-hébergées (Schibsted, Inter, JetBrains, Source Serif)
 ```
 
 ## Hors périmètre (assumé)
